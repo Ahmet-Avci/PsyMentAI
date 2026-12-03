@@ -3,104 +3,688 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy for MentAI</title>
+  <title>Privacy Policy & Terms — MentAI</title>
+  <meta name="description" content="Official Privacy Policy, Data Architecture Transparency, Account Deletion Guide, and Terms of Use for MentAI by PsyMentAI Labs.">
+  <link rel="canonical" href="https://www.psymentai.com/privacypolicy.html">
+  <link rel="icon" type="image/png" href="logo-pure.png">
+  <meta name="theme-color" content="#F7F5F2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    body { font-family: sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
-    h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-    h2 { color: #2c3e50; margin-top: 30px; border-left: 4px solid #6200ee; padding-left: 10px; }
-    h3 { color: #34495e; }
-    hr { border: 0; border-top: 1px solid #eee; margin: 40px 0; }
-    ul { margin-bottom: 20px; }
-    li { margin-bottom: 10px; }
-    strong { color: #000; }
+    :root {
+      --bg:             #F7F5F2;
+      --surface:        #FFFFFF;
+      --surface-2:      #F0EDE8;
+      --primary:        #6C5CE7;
+      --primary-soft:   rgba(108, 92, 231, 0.08);
+      --text-primary:   #1A1A1A;
+      --text-secondary: #5A6270;
+      --text-tertiary:  #8C94A2;
+      --border:         rgba(0, 0, 0, 0.06);
+      --border-strong:  rgba(0, 0, 0, 0.10);
+      --shadow-xs:      0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-sm:      0 6px 22px rgba(0, 0, 0, 0.05);
+      --radius-card:    24px;
+      --radius-pill:    40px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 242, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-logo:hover { text-decoration: none; opacity: 0.85; }
+    .nav-logo img { height: 28px; width: 28px; object-fit: contain; border-radius: 7px; }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--text-primary); text-decoration: none; }
+
+    .lang-sw {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+    .lang-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      color: var(--text-tertiary);
+      transition: background 200ms, color 200ms;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+
+    /* MAIN WRAPPER */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    .hero-head { margin-bottom: 36px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -1.1px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .meta-date { font-size: 14px; color: var(--text-tertiary); font-weight: 500; }
+
+    /* QUICK JUMP PILLS */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .jump-pill {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 200ms, color 200ms, background 200ms;
+    }
+    .jump-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+      text-decoration: none;
+    }
+
+    /* REASSURING SUMMARY CARD */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid rgba(108, 92, 231, 0.22);
+      border-radius: var(--radius-card);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 36px;
+    }
+    .summary-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 24px;
+    }
+    .summary-item {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .summary-item strong { color: var(--text-primary); font-weight: 600; }
+
+    /* POLICY SECTIONS */
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 40px 44px;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 28px;
+      scroll-margin-top: 88px;
+    }
+    .doc-card h2 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text-primary);
+      margin-top: 32px;
+      margin-bottom: 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--primary);
+      line-height: 1.3;
+    }
+    .doc-card h2:first-child { margin-top: 0; }
+    .doc-card h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+    .doc-card p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      font-size: 15.5px;
+    }
+    .doc-card ul {
+      margin: 0 0 18px 20px;
+      color: var(--text-secondary);
+    }
+    .doc-card li {
+      margin-bottom: 9px;
+      font-size: 15px;
+      line-height: 1.68;
+    }
+    .doc-card strong { color: var(--text-primary); font-weight: 600; }
+
+    /* TIER COMPARISON TABLE */
+    .tier-table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+    }
+    table.tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    .tier-table th {
+      background: var(--surface-2);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .tier-table td {
+      padding: 13px 16px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .tier-table tr:last-child td { border-bottom: none; }
+
+    /* DELETION CALLOUT BOX */
+    .deletion-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-top: 16px;
+    }
+    .deletion-box h3 { margin-top: 0; margin-bottom: 8px; font-size: 16px; }
+    .btn-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-mail:hover { opacity: 0.9; text-decoration: none; }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px 48px;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      border-top: 1px solid var(--border);
+    }
+
+    .lang-block[hidden] { display: none !important; }
+
+    @media (max-width: 768px) {
+      main { padding: 36px 18px 72px; }
+      .doc-card { padding: 26px 22px; }
+      .summary-card { padding: 22px 20px; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .back-link { display: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy for MentAI</h1>
 
-  <p><strong>Last updated:</strong> January 25, 2026</p>
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-pure.png" alt="MentAI Logo">
+      <span>MentAI</span>
+    </a>
+    <div class="nav-right">
+      <a href="index.html" class="back-link" id="nav-back">← Back to MentAI</a>
+      <div class="lang-sw" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" id="btn-en" onclick="switchLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="btn-tr" onclick="switchLang('tr')">TR</button>
+      </div>
+    </div>
+  </div>
+</header>
 
-  <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
+<!-- ===================================================================== -->
+<!-- ENGLISH VERSION (Default in DOM for Google Play & App Store Crawlers) -->
+<!-- ===================================================================== -->
+<main id="content-en" class="lang-block">
+  <div class="hero-head">
+    <span class="eyebrow">Legal &amp; Transparency</span>
+    <h1>Privacy Policy &amp; Terms of Use</h1>
+    <p class="meta-date">Last updated: December 3, 2026 · Data Controller: PsyMentAI Labs (Turkey)</p>
+  </div>
 
-  <p>We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.</p>
+  <nav class="jump-nav" aria-label="Section Navigation">
+    <a href="#data-storage" class="jump-pill">Data &amp; Encryption</a>
+    <a href="#ai-transparency" class="jump-pill">AI &amp; Journal-Only Mode</a>
+    <a href="#permissions" class="jump-pill">Device Permissions</a>
+    <a href="#account-deletion" class="jump-pill">Account &amp; Data Deletion</a>
+    <a href="#terms" class="jump-pill">Terms &amp; Medical Notice</a>
+  </nav>
 
-  <hr>
+  <section class="summary-card" aria-label="Privacy at a Glance">
+    <div class="summary-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Privacy at a Glance
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item"><strong>Zero Ads &amp; Zero Model Training:</strong> Your journal entries are never sold, never shared with ad networks, and never used to train public AI models.</div>
+      <div class="summary-item"><strong>Isolated Backup &amp; Pro Shield:</strong> Protected via TLS in transit and isolated per-account cloud backup; MentAI Pro adds client-side AES-256 journal encryption and a local PIN lock.</div>
+      <div class="summary-item"><strong>Optional Journal-Only Mode:</strong> You can disable automated AI reflections anytime in Settings so zero text is sent to our language model gateway.</div>
+      <div class="summary-item"><strong>Instant Deletion Control:</strong> Permanently erase your account and all cloud backups in one tap inside Settings, or request deletion via email anytime.</div>
+    </div>
+  </section>
 
-  <h2>Interpretation and Definitions</h2>
+  <article class="doc-card" id="data-storage">
+    <h2>1. Introduction &amp; Data Controller</h2>
+    <p>This Privacy Policy explains how <strong>PsyMentAI Labs</strong> (“MentAI”, “We”, “Us”, or “Our”), operating from Turkey, collects, stores, protects, and processes information when you use the <strong>MentAI</strong> mobile application and website (collectively, the “Service”).</p>
+    <p>We process personal data in compliance with the Turkish Personal Data Protection Law No. 6698 (<strong>KVKK</strong>), the EU/UK General Data Protection Regulation (<strong>GDPR</strong>), the California Consumer Privacy Act (<strong>CCPA/CPRA</strong>), and the <strong>EU AI Act</strong>.</p>
 
-  <h3>Interpretation</h3>
-  <p>The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+    <h2>2. Categories of Data Collected &amp; Storage Architecture</h2>
+    <p>MentAI practices strict data minimization. Depending on how you choose to use the Application (Guest vs. Google Sign-In, Free vs. MentAI Pro, AI Insights On vs. Journal-Only Mode), data is handled as follows:</p>
 
-  <h3>Definitions</h3>
-  <p>For the purposes of this Privacy Policy:</p>
-  <ul>
-    <li><strong>Account</strong> means a unique account created for You to access our Service or parts of our Service.</li>
-    <li><strong>Affiliate</strong> means an entity that controls, is controlled by or is under common control with a party, where “control” means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.</li>
-    <li><strong>Application</strong> refers to <strong>MentAI</strong>, the software program provided by the Company.</li>
-    <li><strong>Company</strong> (referred to as either “the Company”, “We”, “Us” or “Our” in this Agreement) refers to <strong>MentAI</strong>.</li>
-    <li><strong>Country</strong> refers to: Turkey</li>
-    <li><strong>Device</strong> means any device that can access the Service such as a computer, a cellphone or a digital tablet.</li>
-    <li><strong>Personal Data</strong> is any information that relates to an identified or identifiable individual.</li>
-    <li><strong>Service</strong> refers to the Application.</li>
-    <li><strong>Service Provider</strong> means any natural or legal person who processes the data on behalf of the Company.</li>
-    <li><strong>Usage Data</strong> refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself.</li>
-    <li><strong>You</strong> means the individual accessing or using the Service.</li>
-  </ul>
+    <h3>A. Account &amp; Profile Information</h3>
+    <ul>
+      <li><strong>Google Sign-In:</strong> When you sign in with Google, we receive your display name, email address, and Google profile picture URL via Firebase Authentication to sync your journal across devices.</li>
+      <li><strong>Guest Mode (Anonymous Session):</strong> You may use MentAI without providing an email or name. Firebase assigns an anonymous session identifier (<code>UID</code>) so your entries remain backed up during your session. <em>Please note:</em> If you uninstall the app or sign out without linking a Google account, access to an anonymous session cannot be recovered.</li>
+      <li><strong>Optional Custom Profile Photo:</strong> If you choose a custom avatar from your gallery, the image is stored in your isolated Firebase Storage folder. Standard image files may contain camera metadata (EXIF) unless removed prior to upload.</li>
+    </ul>
 
-  <hr>
+    <h3>B. Journal Entries, Insights &amp; Tier-Specific Encryption</h3>
+    <p>To ensure you never lose your reflections when switching phones, entries are transmitted over encrypted <strong>HTTPS/TLS</strong> connections and stored in user-isolated <strong>Google Firebase Firestore</strong> collections (<code>DailyAnalysis/{uid}</code>), alongside a local cache inside your phone's private application sandbox (<code>AsyncStorage</code>) for fast reading and offline queuing.</p>
 
-  <h2>Collecting and Using Your Personal Data</h2>
+    <div class="tier-table-wrap">
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th>Data Element</th>
+            <th>Standard (Free) Tier</th>
+            <th>MentAI Pro Tier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Raw Journal Text</strong></td>
+            <td>Protected via TLS in transit and stored in UID-isolated cloud storage with Google Cloud encryption-at-rest.</td>
+            <td>Encrypted client-side with <strong>AES-256</strong> (using a key derived from your authenticated UID and application security salt) prior to cloud storage.</td>
+          </tr>
+          <tr>
+            <td><strong>Generated Insights, Mood Scores &amp; Life Story</strong></td>
+            <td>Stored as structured data inside your isolated UID cloud space to power your archive and mood charts.</td>
+            <td>Stored as structured data inside your isolated UID cloud space to maintain longitudinal continuity and charts.</td>
+          </tr>
+          <tr>
+            <td><strong>App Lock (4-Digit PIN)</strong></td>
+            <td>Not applicable.</td>
+            <td>Stored exclusively inside your device's hardware keychain (<code>SecureStore</code>: iOS Keychain / Android Keystore); never sent to any server.</td>
+          </tr>
+          <tr>
+            <td><strong>3-Step Deepen Dialogue &amp; Studio Tools</strong></td>
+            <td colspan="2">3-step dialogue history (<code>inquiry_session_*</code>) and Gratitude notes remain cached locally on your device rather than saved to Firestore. Grounding (5-4-3-2-1) and Thought Detective exercises run only in temporary device memory (RAM) and are never saved.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-  <h3>Types of Data Collected</h3>
+    <h3>C. Subscription &amp; Technical Diagnostics</h3>
+    <ul>
+      <li><strong>Subscriptions:</strong> In-app purchases are processed directly by Google Play Billing or Apple App Store and verified via <strong>RevenueCat</strong> using anonymous app user identifiers. MentAI never accesses or stores your credit card or banking details.</li>
+      <li><strong>Security &amp; Rate Limiting:</strong> Our API gateway uses Firebase Authentication tokens and Firebase AppCheck attestation to prevent unauthorized access and abuse.</li>
+    </ul>
+  </article>
 
-  <h4>Personal Data</h4>
-  <p>While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:</p>
-  <ul>
-    <li>First name and last name</li>
-    <li>Email address</li>
-    <li>Usage Data</li>
-  </ul>
+  <article class="doc-card" id="ai-transparency">
+    <h2>3. Artificial Intelligence Processing &amp; Journal-Only Mode</h2>
+    <p>When AI Insights are enabled (following your upfront consent in the app), your journal text and relevant recent context snippets are transmitted over TLS through our authenticated <strong>Cloudflare Workers</strong> security gateway to <strong>Anthropic (Claude API)</strong> solely to generate your personal Daily Insight, emotional climate scores, and 3-step Socratic inquiry questions.</p>
+    <ul>
+      <li><strong>No Model Training:</strong> Under commercial API data terms, your entries are <strong>never</strong> used by Anthropic or MentAI to train general foundation models.</li>
+      <li><strong>Zero Advertising:</strong> Your reflections are never analyzed for advertising, behavioral targeting, or data brokerage.</li>
+      <li><strong>Journal-Only Mode (Opt-Out Anytime):</strong> You may toggle <strong>“Journal-Only Mode”</strong> (<em>Sadece Günlük Modu</em>) at any time in Settings. When enabled, <strong>0 bytes</strong> of your journal entries are transmitted to the AI provider while your private journaling and backup continue seamlessly.</li>
+      <li><strong>AI Transparency &amp; Reporting:</strong> Automated reflections may occasionally be incomplete or inaccurate; you can flag/report any AI output directly within the app.</li>
+    </ul>
 
-  <h4>Usage Data</h4>
-  <p>Usage Data is collected automatically when using the Service. It may include information such as Your Device’s IP address, browser type, unique device identifiers and other diagnostic data.</p>
+    <h2>4. Service Providers (Subprocessors) &amp; International Transfers</h2>
+    <p>We rely only on vetted infrastructure providers strictly necessary to operate the Service, protected by GDPR Standard Contractual Clauses (SCCs) and KVKK Article 9 safeguards:</p>
+    <ul>
+      <li><strong>Google Firebase (Google LLC):</strong> Authentication, isolated Firestore database, optional profile photo storage, and AppCheck security (US/EU Cloud Infrastructure).</li>
+      <li><strong>Cloudflare, Inc. (Cloudflare Workers):</strong> Encrypted API routing, JWT verification, and abuse prevention (Global Edge Network).</li>
+      <li><strong>Anthropic PBC (Claude API):</strong> On-demand reflection and Socratic question synthesis — active <em>only</em> when AI Insights are enabled (United States).</li>
+      <li><strong>RevenueCat, Inc.:</strong> Subscription entitlement verification (United States).</li>
+    </ul>
+  </article>
 
-  <hr>
+  <article class="doc-card" id="permissions">
+    <h2>5. Device Permissions (Microphone, Photos &amp; Notifications)</h2>
+    <h3>Microphone Access (<code>android.permission.RECORD_AUDIO</code> &amp; Speech Recognition)</h3>
+    <p>MentAI may request microphone and speech recognition permission solely for the optional <strong>voice-to-text dictation</strong> button inside the journal and inquiry screens:</p>
+    <ul>
+      <li>The microphone is active <strong>only</strong> while you explicitly tap and use the microphone icon.</li>
+      <li>Speech is converted into text in real time using your operating system's native speech recognition service.</li>
+      <li><strong>No raw audio recordings</strong> are stored, saved, or uploaded to MentAI servers.</li>
+      <li>Granting microphone permission is completely optional; you can revoke it anytime in your device settings.</li>
+    </ul>
 
-  <h2>Microphone Access (RECORD_AUDIO Permission)</h2>
-  <p>Our Application may request access to your device’s microphone (android.permission.RECORD_AUDIO). This access is used solely for the <strong>speech-to-text</strong> feature, which allows users to input text more easily by speaking instead of typing.</p>
-  <ul>
-    <li>The microphone is activated only while you are using the speech-to-text function.</li>
-    <li>No audio recordings are stored, saved, or transmitted by the Application.</li>
-    <li>After the process is complete, no voice data is retained on the device or by the Company.</li>
-    <li>Granting microphone permission is optional.</li>
-  </ul>
+    <h3>Photos / Media &amp; Local Notifications</h3>
+    <ul>
+      <li><strong>Photo Library (Optional):</strong> Requested only if you choose to upload a custom profile avatar in Settings.</li>
+      <li><strong>Notifications (Optional):</strong> Used solely to schedule gentle daily journaling reminders locally on your device at your chosen hour.</li>
+    </ul>
+  </article>
 
-  <hr>
+  <article class="doc-card" id="account-deletion">
+    <h2>6. Data Retention, Account Deletion &amp; Your Privacy Rights</h2>
+    <p>We retain your account data only for as long as you maintain an active account. When you log out on a shared device, MentAI automatically clears local cached entries, session states, and local PIN locks.</p>
 
-  <h2>Use of Your Personal Data</h2>
-  <p>The Company may use Personal Data for the following purposes:</p>
-  <ul>
-    <li>To provide and maintain our Service.</li>
-    <li>To manage Your Account and registration.</li>
-    <li>To contact You regarding updates or informative communications related to the functionalities.</li>
-    <li>To manage Your requests.</li>
-    <li>For other purposes such as data analysis and improving Your experience.</li>
-  </ul>
+    <div class="deletion-box">
+      <h3>How to Permanently Delete Your Account &amp; Data</h3>
+      <p>You can permanently erase your MentAI account and all associated cloud records (Authentication profile, Firestore journal entries, life story summaries, and uploaded avatar) at any time through either method below:</p>
+      <ul>
+        <li><strong>Method 1 — Instant In-App Deletion (Recommended):</strong> Open MentAI → go to <strong>Settings</strong> → tap <strong>Delete Account</strong> and confirm. Deletion executes immediately via our automated cloud function and clears local device storage.</li>
+        <li><strong>Method 2 — Web / Email Deletion Request (If App Is Uninstalled):</strong> Send an email from your registered address to <strong>ahmttavci@gmail.com</strong> with the subject line <em>“MentAI Account Deletion Request”</em>. We will verify ownership and permanently erase all associated cloud records within <strong>7 days</strong> (and no later than 30 days).</li>
+      </ul>
+      <a class="btn-mail" href="mailto:ahmttavci@gmail.com?subject=MentAI%20Account%20Deletion%20Request">Request Account Deletion via Email</a>
+    </div>
 
-  <hr>
+    <h3>Your Rights Under GDPR, KVKK (Art. 11) &amp; CCPA/CPRA</h3>
+    <ul>
+      <li><strong>Access, Correction &amp; Portability:</strong> MentAI Pro members can export all decrypted journal records in readable <code>JSON</code> format in one tap from Settings; Free members may request a copy free of charge via <code>ahmttavci@gmail.com</code>.</li>
+      <li><strong>Withdraw Consent:</strong> Withdraw AI processing consent anytime via the Settings toggle without losing access to journaling.</li>
+      <li><strong>California Residents (CCPA):</strong> We do not “sell” or “share” personal information as defined by the CCPA/CPRA.</li>
+    </ul>
 
-  <h2>Retention and Deletion of Your Personal Data</h2>
-  <p>The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You directly within the app settings.</p>
+    <h2>7. Age Requirement (16+)</h2>
+    <p>MentAI is designed and intended for individuals aged <strong>16 years and older</strong>. We do not knowingly collect personal data from children under 16 (or under 13 under COPPA). If we learn that personal data from an underage user has been collected, we will promptly delete the account upon notice to <a href="mailto:ahmttavci@gmail.com">ahmttavci@gmail.com</a>.</p>
+  </article>
 
-  <hr>
+  <article class="doc-card" id="terms">
+    <h2>8. Terms of Use &amp; Wellness / Non-Medical Disclaimer</h2>
+    <ul>
+      <li><strong>Not Medical Advice or Therapy:</strong> MentAI is a personal self-reflection, journaling, and mindfulness companion inspired by psychological awareness and Socratic inquiry. MentAI is <strong>not a medical device</strong>, healthcare provider, clinical diagnosis tool, or psychotherapy service. Nothing generated by the Service constitutes medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional regarding mental or physical health conditions.</li>
+      <li><strong>Emergency &amp; Crisis Support:</strong> MentAI is not monitored by human clinicians and cannot intervene in emergencies. If you experience thoughts of self-harm, harm to others, or acute distress, please stop using the app and contact local emergency services immediately: <strong>988</strong> (US &amp; Canada), <strong>112 / 183</strong> (Turkey), <strong>111 / 999</strong> (UK), <strong>112</strong> (EU), or visit <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.</li>
+      <li><strong>Subscriptions &amp; Cancellation:</strong> MentAI Pro subscriptions renew automatically through your Google Play or Apple App Store account unless canceled at least 24 hours prior to the end of the current billing period in your store subscription settings.</li>
+    </ul>
 
-  <h2>Security of Your Personal Data</h2>
-  <p>The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet is 100% secure. While We strive to use commercially acceptable means to protect Your Personal Data, We cannot guarantee its absolute security.</p>
+    <h2>9. Contact Us</h2>
+    <p>For any privacy questions, data subject requests (KVKK / GDPR / CCPA), or support inquiries, please contact us at:</p>
+    <ul>
+      <li><strong>Data Controller:</strong> PsyMentAI Labs (Turkey)</li>
+      <li><strong>Email:</strong> <a href="mailto:ahmttavci@gmail.com">ahmttavci@gmail.com</a></li>
+    </ul>
+  </article>
+</main>
 
-  <h2>Contact Us</h2>
-  <p>If you have any questions about this Privacy Policy, You can contact us:</p>
-  <ul>
-    <li>By email: ahmttavci@gmail.com</li>
-  </ul>
+<!-- ===================================================================== -->
+<!-- TURKISH VERSION (KVKK Aydınlatma Metni, Gizlilik ve Kullanım Koşulları) -->
+<!-- ===================================================================== -->
+<main id="content-tr" class="lang-block" hidden>
+  <div class="hero-head">
+    <span class="eyebrow">Yasal Bilgilendirme ve Şeffaflık</span>
+    <h1>Gizlilik Politikası, KVKK Aydınlatma Metni ve Koşullar</h1>
+    <p class="meta-date">Son güncelleme: 3 Aralık 2026 · Veri Sorumlusu: PsyMentAI Labs (Türkiye)</p>
+  </div>
+
+  <nav class="jump-nav" aria-label="Bölüm Bağlantıları">
+    <a href="#tr-data-storage" class="jump-pill">Veri Saklama &amp; Şifreleme</a>
+    <a href="#tr-ai-transparency" class="jump-pill">Yapay Zeka &amp; Sadece Günlük Modu</a>
+    <a href="#tr-permissions" class="jump-pill">Cihaz İzinleri</a>
+    <a href="#tr-account-deletion" class="jump-pill">Hesap ve Veri Silme</a>
+    <a href="#tr-terms" class="jump-pill">Kullanım Koşulları &amp; Tıbbi Uyarı</a>
+  </nav>
+
+  <section class="summary-card" aria-label="Kısaca Gizlilik Özeti">
+    <div class="summary-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Kısaca Gizlilik Güvencemiz
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item"><strong>Sıfır Reklam &amp; Sıfır Model Eğitimi:</strong> Günlükleriniz asla satılmaz, reklam ağlarıyla paylaşılmaz ve genel yapay zeka modellerini eğitmek için kullanılmaz.</div>
+      <div class="summary-item"><strong>İzole Yedekleme &amp; Pro Kalkanı:</strong> Tüm aktarımlar TLS ile korunur ve izole bulut alanında yedeklenir; MentAI Pro ham günlük metinlerine AES-256 şifreleme ve yerel PIN kilidi ekler.</div>
+      <div class="summary-item"><strong>İsteğe Bağlı Sadece Günlük Modu:</strong> Ayarlar'dan dilediğiniz an yapay zeka içgörü üretimini kapatarak dil modeline veri iletimini tamamen durdurabilirsiniz.</div>
+      <div class="summary-item"><strong>Tek Dokunuşla Kalıcı Silme:</strong> Uygulama içi Ayarlar menüsünden veya e-posta talebiyle hesabınızı ve tüm bulut kayıtlarınızı kalıcı olarak silebilirsiniz.</div>
+    </div>
+  </section>
+
+  <article class="doc-card" id="tr-data-storage">
+    <h2>1. Giriş ve Veri Sorumlusu</h2>
+    <p>İşbu Gizlilik Politikası ve Aydınlatma Metni, Türkiye merkezli <strong>PsyMentAI Labs</strong> (“MentAI”, “Biz”) tarafından sunulan <strong>MentAI</strong> mobil uygulaması ve web sitesini (“Hizmet”) kullandığınızda kişisel verilerinizin 6698 sayılı Kişisel Verilerin Korunması Kanunu (<strong>KVKK</strong>), Avrupa Birliği Genel Veri Koruma Tüzüğü (<strong>GDPR</strong>), <strong>CCPA/CPRA</strong> ve <strong>AB Yapay Zeka Yasası (EU AI Act)</strong> çerçevesinde nasıl işlendiğini ve korunduğunu şeffafça açıklar.</p>
+
+    <h2>2. İşlenen Veriler ve Pro / Ücretsiz Saklama Mimarisi</h2>
+    <p>MentAI veri minimizasyonu ilkesiyle çalışır. Uygulamayı kullanım tercihinize göre (Misafir veya Google Hesabı, Ücretsiz veya MentAI Pro, İçgörü Açık veya Sadece Günlük Modu) verileriniz aşağıdaki şekilde işlenir:</p>
+
+    <h3>A. Hesap ve Profil Bilgileri</h3>
+    <ul>
+      <li><strong>Google ile Giriş:</strong> Google hesabınızla bağlandığınızda, kayıtlarınızın cihazlar arasında senkronize edilebilmesi için adınız, e-posta adresiniz ve profil fotoğrafı bağlantınız Firebase Authentication aracılığıyla alınır.</li>
+      <li><strong>Misafir Modu (Anonim Oturum):</strong> E-posta veya isim paylaşmadan uygulamayı kullanabilirsiniz. Bu durumda verileriniz anonim bir oturum kimliği (<code>UID</code>) altında yedeklenir. <em>Önemli not:</em> Google hesabı bağlamadan uygulamayı silerseniz veya çıkış yaparsanız anonim oturuma tekrar erişilemez.</li>
+      <li><strong>İsteğe Bağlı Profil Fotoğrafı:</strong> Galerinizden özel fotoğraf seçmeniz halinde görsel, yalnızca hesabınıza izole Firebase Storage klasöründe tutulur (yüklediğiniz görseller kamera EXIF bilgisi barındırabilir).</li>
+    </ul>
+
+    <h3>B. Günlük Metinleri, İçgörüler ve Şifreleme Standartları</h3>
+    <p>Telefon değiştirdiğinizde anılarınızın kaybolmaması için kayıtlarınız şifreli <strong>HTTPS/TLS</strong> bağlantısıyla kullanıcı kimliğinize izole <strong>Google Firebase Firestore</strong> alanında (<code>DailyAnalysis/{uid}</code>) yedeklenir; hızlı açılış ve çevrimdışı yazım için telefonunuzun özel uygulama kum havuzunda (<code>AsyncStorage</code>) önbelleklenir.</p>
+
+    <div class="tier-table-wrap">
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th>Veri Türü</th>
+            <th>Standart (Ücretsiz) Plan</th>
+            <th>MentAI Pro Planı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ham Günlük Metni</strong></td>
+            <td>Aktarım sırasında TLS ile korunur; kullanıcıya özel izole bulut alanında Google Cloud disk şifrelemesiyle saklanır.</td>
+            <td>Buluta yedeklenmeden önce istemci tarafında kullanıcı UID'sine bağlı türetilmiş anahtarla <strong>AES-256</strong> ile şifrelenerek saklanır.</td>
+          </tr>
+          <tr>
+            <td><strong>Günün Özeti, Ruh Hali Puanı &amp; Yaşam Öyküsü</strong></td>
+            <td>Grafiklerin ve arşivin çalışması için izole UID alanınızda yapılandırılmış veri olarak tutulur.</td>
+            <td>Grafiklerin ve kişisel sürekliliğin çalışması için izole UID alanınızda yapılandırılmış veri olarak tutulur.</td>
+          </tr>
+          <tr>
+            <td><strong>Uygulama Kilidi (4 Haneli PIN)</strong></td>
+            <td>Bulunmaz.</td>
+            <td>Yalnızca cihazınızın donanım kasasında (<code>SecureStore</code>: iOS Keychain / Android Keystore) tutulur; sunucuya asla gönderilmez.</td>
+          </tr>
+          <tr>
+            <td><strong>3 Adımlı Derinleş &amp; Pratik Araçları</strong></td>
+            <td colspan="2">3 adımlı diyalog geçmişi (<code>inquiry_session_*</code>) ve Minnettarlık notları Firestore'a yazılmaz, yalnızca cihazınızda yerel tutulur. Köklenme (5-4-3-2-1) ve Düşünce Dedektifi egzersizleri yalnızca anlık RAM'de çalışır, hiçbir yere kaydedilmez.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>C. Abonelik ve Güvenlik Doğrulaması</h3>
+    <ul>
+      <li><strong>Abonelik İşlemleri:</strong> Satın alımlar doğrudan Google Play veya Apple App Store üzerinden gerçekleşir; abonelik hakları anonim kimliklerle <strong>RevenueCat</strong> üzerinden doğrulanır. Kart bilgileriniz MentAI tarafından görülmez ve saklanmaz.</li>
+      <li><strong>Güvenlik Geçidi:</strong> Yetkisiz erişimleri önlemek adına API katmanında Firebase kimlik doğrulama jetonları ve Firebase AppCheck bütünlük kontrolleri uygulanır.</li>
+    </ul>
+  </article>
+
+  <article class="doc-card" id="tr-ai-transparency">
+    <h2>3. Yapay Zeka İşleme Şeffaflığı ve Sadece Günlük Modu</h2>
+    <p>Uygulama içi açık rızanızla birlikte yapay zeka içgörüleri aktifken; günlük metniniz ve yakın tarihli özet bağlamınız, kişisel Günün Özeti ve 3 adımlı Sokratik soruların üretilmesi amacıyla TLS korumalı <strong>Cloudflare Workers</strong> güvenlik geçidimiz üzerinden <strong>Anthropic (Claude API)</strong> servisine iletilir.</p>
+    <ul>
+      <li><strong>Model Eğitimi Yasağı:</strong> Ticari API koşulları gereğince yazdıklarınız genel yapay zeka modellerini eğitmek için <strong>kesinlikle kullanılmaz</strong>.</li>
+      <li><strong>Reklam Yasağı:</strong> İçerikleriniz reklam hedeflemesi, profilleme veya veri ticareti amacıyla işlenmez.</li>
+      <li><strong>Sadece Günlük Modu (İstediğiniz An Kapatma):</strong> Ayarlar ekranından dilediğiniz zaman <strong>“Sadece Günlük Modu”</strong>nu açabilirsiniz. Bu mod aktifken yapay zeka sağlayıcısına <strong>0 bayt</strong> veri iletilir; uygulamayı saf bir dijital günlük olarak kullanmaya devam edebilirsiniz.</li>
+      <li><strong>Yanıt Bildirimi:</strong> Otomatik üretilen yansımalar zaman zaman eksik veya hatalı olabilir; uygunsuz bulduğunuz çıktıları uygulama içinden tek dokunuşla bildirebilirsiniz.</li>
+    </ul>
+
+    <h2>4. Altyapı Sağlayıcıları ve Yurt Dışı Veri Aktarımı</h2>
+    <p>Hizmetin güvenli çalışması için yalnızca zorunlu altyapı işleyicileriyle, KVKK Madde 9 ve GDPR Standart Sözleşme Maddeleri (SCC) güvenceleri kapsamında çalışılmaktadır:</p>
+    <ul>
+      <li><strong>Google Firebase (Google LLC):</strong> Kimlik doğrulama, izole bulut veritabanı, isteğe bağlı profil fotoğrafı depolama ve AppCheck güvenliği (ABD/AB bulut altyapısı).</li>
+      <li><strong>Cloudflare, Inc. (Cloudflare Workers):</strong> Şifreli API yönlendirme ve hız sınırlama güvenlik katmanı.</li>
+      <li><strong>Anthropic PBC (Claude API):</strong> Yalnızca yapay zeka modu açıkken anlık içgörü ve Sokratik soru üretimi (ABD).</li>
+      <li><strong>RevenueCat, Inc.:</strong> Mağaza abonelik durumu doğrulaması (ABD).</li>
+    </ul>
+  </article>
+
+  <article class="doc-card" id="tr-permissions">
+    <h2>5. Cihaz İzinleri (Mikrofon, Fotoğraf ve Bildirimler)</h2>
+    <h3>Mikrofon Erişimi (<code>android.permission.RECORD_AUDIO</code> ve Konuşma Tanıma)</h3>
+    <p>MentAI, günlük ve derinleşme ekranlarındaki isteğe bağlı <strong>sesli yazım (dikte)</strong> özelliği için mikrofon izni talep edebilir:</p>
+    <ul>
+      <li>Mikrofon <strong>yalnızca</strong> siz mikrofon düğmesine dokunduğunuz süre boyunca etkinleşir.</li>
+      <li>Konuşmanız, telefonunuzun yerleşik sistem konuşma tanıma servisi aracılığıyla anlık metne dönüştürülür.</li>
+      <li>MentAI tarafından <strong>hiçbir ham ses kaydı tutulmaz, kaydedilmez veya sunucuya yüklenmez</strong>.</li>
+      <li>Mikrofon izni tamamen isteğe bağlıdır; cihaz ayarlarınızdan istediğiniz an kapatabilirsiniz.</li>
+    </ul>
+
+    <h3>Galeri ve Yerel Bildirimler</h3>
+    <ul>
+      <li><strong>Fotoğraf / Medya (İsteğe Bağlı):</strong> Yalnızca Ayarlar ekranından özel profil fotoğrafı seçmek istediğinizde kullanılır.</li>
+      <li><strong>Bildirimler (İsteğe Bağlı):</strong> Yalnızca belirlediğiniz saatte cihaz içi günlük hatırlatıcısı kurmak için kullanılır.</li>
+    </ul>
+  </article>
+
+  <article class="doc-card" id="tr-account-deletion">
+    <h2>6. Veri Saklama, Hesap Silme ve Yasal Haklarınız</h2>
+    <p>Verileriniz yalnızca hesabınız aktif olduğu sürece saklanır. Uygulamadan çıkış yaptığınızda cihazdaki yerel günlük önbelleği, oturum verileri ve yerel PIN kilidi otomatik olarak temizlenir.</p>
+
+    <div class="deletion-box">
+      <h3>Hesabınızı ve Tüm Verilerinizi Kalıcı Olarak Silme Yöntemleri</h3>
+      <p>MentAI hesabınızı ve ilişkili tüm bulut kayıtlarınızı (kimlik kaydı, Firestore günlük arşivi, yaşam öyküsü özetleri ve profil fotoğrafı) dilediğiniz zaman aşağıdaki iki yöntemden biriyle kalıcı olarak silebilirsiniz:</p>
+      <ul>
+        <li><strong>Yöntem 1 — Uygulama İçinden Anında Silme (Önerilen):</strong> MentAI uygulamasını açın → <strong>Ayarlar</strong> sekmesine gidin → <strong>Hesabı Sil</strong> seçeneğine dokunup onaylayın. Bulut fonksiyonumuz tüm sunucu ve yerel cihaz kayıtlarınızı anında kalıcı olarak siler.</li>
+        <li><strong>Yöntem 2 — Web / E-posta Üzerinden Silme Talebi (Uygulama Silinmişse):</strong> Kayıtlı e-posta adresinizden <strong>ahmttavci@gmail.com</strong> adresine <em>“MentAI Hesap Silme Talebi”</em> konulu bir e-posta gönderin. Doğrulamanın ardından tüm bulut verileriniz <strong>en geç 7 gün</strong> içinde (yasal 30 günlük süreyi aşmaksızın) kalıcı olarak silinir.</li>
+      </ul>
+      <a class="btn-mail" href="mailto:ahmttavci@gmail.com?subject=MentAI%20Hesap%20Silme%20Talebi">E-posta ile Hesap Silme Talebi Gönder</a>
+    </div>
+
+    <h3>KVKK Madde 11, GDPR ve CCPA Kapsamındaki Haklarınız</h3>
+    <ul>
+      <li><strong>Erişim ve Veri Taşınabilirliği:</strong> MentAI Pro üyeleri Ayarlar menüsünden tüm günlüklerini şifresi çözülmüş okunabilir <code>JSON</code> formatında tek dokunuşla indirebilir; ücretsiz kullanıcılar <code>ahmttavci@gmail.com</code> üzerinden ücretsiz veri kopyası talep edebilir.</li>
+      <li><strong>Rızayı Geri Çekme:</strong> Yapay zeka işleme onayınızı Ayarlar'dan dilediğiniz an geri çekebilirsiniz.</li>
+    </ul>
+
+    <h2>7. Yaş Sınırı (16+)</h2>
+    <p>MentAI <strong>16 yaş ve üzeri</strong> bireylerin kullanımına yöneliktir. 16 yaş altındaki kişilerden bilerek kişisel veri toplamıyoruz; böyle bir durumun tespiti halinde ilgili hesap <a href="mailto:ahmttavci@gmail.com">ahmttavci@gmail.com</a> üzerinden yapılan bildirimle derhal silinir.</p>
+  </article>
+
+  <article class="doc-card" id="tr-terms">
+    <h2>8. Kullanım Koşulları ve Tıbbi Sorumluluk Reddi</h2>
+    <ul>
+      <li><strong>Tıbbi Tavsiye veya Terapi Değildir:</strong> MentAI; kişisel günlük tutma, öz-yansıma ve düşünce örüntülerini fark etme alışkanlığını destekleyen bir farkındalık uygulamasıdır. MentAI <strong>tıbbi bir cihaz değildir</strong>; psikolojik/psikiyatrik tanı koymaz, tedavi veya psikoterapi sunmaz ve uzman hekim/psikolog görüşünün yerine geçmez.</li>
+      <li><strong>Acil Durum ve Kriz Hatları:</strong> Uygulama gerçek zamanlı insan uzmanlarca izlenmez ve kriz müdahalesi yapamaz. Kendinize veya bir başkasına zarar verme düşüncesi ya da akut kriz hissediyorsanız lütfen uygulamayı kullanmayı bırakıp derhal yerel acil destek hatlarına başvurun: Türkiye <strong>112 Acil / 183 Sosyal Destek</strong> · ABD &amp; Kanada <strong>988</strong> · Birleşik Krallık <strong>111 / 999</strong> · AB <strong>112</strong> · Küresel: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.</li>
+      <li><strong>Abonelik ve İptal:</strong> MentAI Pro abonelikleri, mevcut dönem bitiminden en az 24 saat önce Google Play veya App Store abonelik ayarlarından iptal edilmediği sürece otomatik yenilenir.</li>
+    </ul>
+
+    <h2>9. İletişim</h2>
+    <p>Gizlilik politikamız, kişisel veri haklarınız veya kullanım koşullarıyla ilgili her türlü sorunuz ve başvurunuz için bize ulaşabilirsiniz:</p>
+    <ul>
+      <li><strong>Veri Sorumlusu:</strong> PsyMentAI Labs (Türkiye)</li>
+      <li><strong>E-posta:</strong> <a href="mailto:ahmttavci@gmail.com">ahmttavci@gmail.com</a></li>
+    </ul>
+  </article>
+</main>
+
+<footer>
+  © 2026 PsyMentAI Labs · MentAI · <a href="mailto:ahmttavci@gmail.com">ahmttavci@gmail.com</a>
+</footer>
+
+<script>
+  'use strict';
+  function switchLang(lang) {
+    var isTr = (lang === 'tr');
+    document.documentElement.lang = isTr ? 'tr' : 'en';
+    document.title = isTr
+      ? 'Gizlilik Politikası ve Koşullar — MentAI'
+      : 'Privacy Policy & Terms — MentAI';
+    document.getElementById('content-en').hidden = isTr;
+    document.getElementById('content-tr').hidden = !isTr;
+    document.getElementById('btn-en').classList.toggle('active', !isTr);
+    document.getElementById('btn-tr').classList.toggle('active', isTr);
+    document.getElementById('nav-back').textContent = isTr ? '← Ana Sayfaya Dön' : '← Back to MentAI';
+  }
+
+  (function initLangFromUrl() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('lang') === 'tr') switchLang('tr');
+    } catch (e) {}
+  })();
+</script>
+
 </body>
 </html>
